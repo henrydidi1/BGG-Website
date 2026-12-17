@@ -120,7 +120,7 @@ const dict = {
       title: "BUILT FOR DIFFERENT\nROUTES OVERSEAS",
       desc: "We work with Chinese businesses with established products, supply-chain strengths, or export experience, including:",
       items: [
-        { title: "Manufacturers & Supply-Chain Businesses", desc: "Explore new markets, find buyers and distributors, strengthen export growth, and build a brand beyond the product." },
+        { title: "Manufacturers & Supply‑Chain Businesses", desc: "Explore new markets, find buyers and distributors, strengthen export growth, and build a brand beyond the product." },
         { title: "Exporters & Trading Companies", desc: "Find new markets and buyers, reduce reliance on a few accounts, and build more direct, stable customer relationships." },
         { title: "DTC & Consumer Brands", desc: "Enter or grow overseas markets through the right mix of search, content, website optimization, paid media, and relevant partnerships." }
       ]
@@ -1096,9 +1096,9 @@ export default function Page() {
           <div className="border-b border-white/20 py-16 first:pt-0 flex flex-col gap-6">
             <div className="flex items-start gap-4 md:gap-6 mb-2">
               <span className="shrink-0 text-xl font-black text-[#E5FF00] tracking-tighter">[ 01 ]</span>
-              <div className="min-w-0">
-                <h3 className="text-3xl md:text-4xl font-black tracking-tight text-white text-balance">
-                  <span className="whitespace-nowrap">GoRadar AI™</span>{" "}<span className="whitespace-nowrap">{t.services.s1.title.slice("GoRadar AI™".length).trim()}</span>
+              <div className="@container min-w-0 flex-1">
+                <h3 className="text-[clamp(1.375rem,10.8cqw,1.875rem)] leading-tight md:text-4xl font-black tracking-tight text-white text-balance">
+                  <span className="whitespace-nowrap">GoRadar AI™</span>{" "}<span className="inline-block">{t.services.s1.title.slice("GoRadar AI™".length).trim()}</span>
                 </h3>
                 <p className="mt-3 text-base md:text-lg font-bold text-[#E5FF00]">{t.services.s1.label}</p>
               </div>
