@@ -16,6 +16,7 @@ const ALLOWED_SOURCE_PLANS = new Set([
   "radar",
   "core-engine",
   "fractional-cmo",
+  "founder-profile",
   "direct",
 ]);
 
@@ -77,7 +78,7 @@ interface ParsedPayload {
   wechat: string;
   whatsapp: string;
   message: string;
-  sourcePlan: "scan" | "goradar" | "market-entry" | "market-growth" | "radar" | "core-engine" | "fractional-cmo" | "direct";
+  sourcePlan: "scan" | "goradar" | "market-entry" | "market-growth" | "radar" | "core-engine" | "fractional-cmo" | "founder-profile" | "direct";
   /** Honeypot — any value means the submission is non-human. */
   honeypot: string;
 }

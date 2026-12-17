@@ -6,7 +6,7 @@ import Link from "next/link";
 export type HeaderLang = "en" | "zh";
 
 interface NavItem {
-  key: "goradar" | "services" | "cases" | "pricing" | "faq";
+  key: "goradar" | "services" | "cases" | "team" | "pricing" | "faq";
   href: string;
 }
 
@@ -19,6 +19,7 @@ interface HeaderProps {
       goradar: string;
       services: string;
       cases: string;
+      team: string;
       pricing: string;
       faq: string;
       contact: string;
@@ -36,6 +37,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: "goradar", href: "#goradar" },
   { key: "services", href: "#services" },
   { key: "cases", href: "#cases" },
+  { key: "team", href: "#team" },
   { key: "pricing", href: "#pricing" },
   { key: "faq", href: "#faq" },
 ];
@@ -45,6 +47,7 @@ const ACTIVE_OBSERVED_IDS: ReadonlyArray<string> = [
   "goradar",
   "services",
   "cases",
+  "team",
   "pricing",
   "faq",
 ];
@@ -251,7 +254,7 @@ export default function Header({ lang, setLang, t }: HeaderProps) {
           {/* Desktop nav */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-6 xl:gap-8 flex-1 justify-center"
+            className="hidden lg:flex items-center gap-4 xl:gap-8 flex-1 justify-center whitespace-nowrap"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.key;
@@ -378,7 +381,7 @@ export default function Header({ lang, setLang, t }: HeaderProps) {
           }`}
           style={{ top: `${HEADER_HEIGHT_PX}px` }}
         >
-          <ul className="flex flex-col py-4">
+          <ul className="flex max-h-[calc(100dvh-64px)] flex-col overflow-y-auto py-4">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.key;
               return (

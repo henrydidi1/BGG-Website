@@ -3,13 +3,14 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
+import TeamSection from '@/components/TeamSection';
 
 // ==========================================
 // 1. 中英双语内容字典 (卡片内拉长对比版)
 // ==========================================
 const dict = {
   en: {
-    nav: { goradar: "GoRadar AI™", services: "Services", cases: "Use Cases", pricing: "Pricing", faq: "FAQ", contact: "Contact", signin: "Sign In", langSwitch: "中" },
+    nav: { goradar: "GoRadar AI™", services: "Services", cases: "Use Cases", team: "Team", pricing: "Pricing", faq: "FAQ", contact: "Contact", signin: "Sign In", langSwitch: "中" },
     hero: {
       eyebrow: "GLOBAL MARKET ENTRY & GROWTH PARTNER",
       title: "MARKET RADAR: ON.\nGUESSWORK: OFF.",
@@ -195,16 +196,6 @@ const dict = {
       manifesto: "Impressions and likes are useful signals. Our focus is leads, acquisition costs, conversion rates, and meaningful growth.\n\nAs your overseas growth team, we connect market insight with content and advertising execution, using actual performance to guide the next investment.",
       stat: "10+ YEARS",
       statDesc: "IN CROSS-BORDER BUSINESS & SUPPLY CHAINS",
-      teamTitle: "Founder",
-      member1: {
-        name: "Yusheng Yang",
-        role: "Founder",
-        bio: [
-          "Yusheng studied Finance at Lancaster University and earned a master's in Project Management at the University of Warwick. His career across China and Asia connects brand development, commercial strategy, and cross-border business.",
-          "He brings more than a decade of experience in branding, marketing, go-to-market strategy, and global supply chains, including building consumer brands and managing cross-border supply-chain projects. His focus is practical: who to sell to, how to position the offer, and where to invest first.",
-          "At BrandGo.Global, he leads market entry strategy and GoRadar AI™ product architecture, connecting market intelligence with content, advertising, and localization to help Chinese businesses turn opportunities into action. He focuses on how companies with product, supply-chain, or export strengths can reach broader overseas markets, customers, and brand growth."
-        ]
-      }
     },
     pricing: {
       kicker: "GROWTH JOURNEY",
@@ -402,7 +393,7 @@ const dict = {
     mobile: { openMenu: "Open navigation menu", closeMenu: "Close navigation menu" }
   },
   zh: {
-    nav: { goradar: "GoRadar AI™", services: "服务", cases: "应用场景", pricing: "定价", faq: "常见问题", contact: "联系我们", signin: "登录", langSwitch: "EN" },
+    nav: { goradar: "GoRadar AI™", services: "服务", cases: "应用场景", team: "团队", pricing: "定价", faq: "常见问题", contact: "联系我们", signin: "登录", langSwitch: "EN" },
     hero: {
       eyebrow: "全球市场进入与增长伙伴",
       title: "雷达全开。\n告别盲猜。",
@@ -588,16 +579,6 @@ const dict = {
       manifesto: "曝光和点赞可以看，但它们不是最终目标。我们更关心线索、获客成本、转化率和真实增长。\n\n我们作为你的海外增长团队，把市场判断、内容和广告执行连接起来，用实际表现决定下一步投入。",
       stat: "10+ 年",
       statDesc: "跨境业务与供应链经验",
-      teamTitle: "创始人",
-      member1: {
-        name: "Yusheng Yang",
-        role: "创始人",
-        bio: [
-          "Yusheng Yang（杨雨昇）在 Lancaster University 学习金融，并在 University of Warwick 获得项目管理硕士学位。他的职业经历横跨中国与亚洲市场，连接品牌、商业策略与跨境业务。",
-          "拥有十余年品牌、营销、市场进入（GTM）和全球供应链相关经验，参与过消费品牌的建立与发展，以及跨境供应链项目。他关注企业进入海外市场时最实际的问题：卖给谁、如何表达、先把资源投入哪里。",
-          "在 BrandGo.Global，他负责市场进入策略与 GoRadar AI™ 产品架构，把市场情报与内容、广告和本地化执行连接起来，帮助中国企业从判断机会走向实际行动。他长期关注有产品、供应链或出口基础的中国企业，如何走向更广的海外市场、客户与品牌增长。"
-        ]
-      }
     },
     pricing: {
       kicker: "GROWTH JOURNEY",
@@ -800,7 +781,7 @@ const dict = {
 // 2. 类型 & 常量
 // ==========================================
 
-type SourcePlan = "scan" | "goradar" | "market-entry" | "market-growth" | "fractional-cmo" | "direct";
+type SourcePlan = "scan" | "goradar" | "market-entry" | "market-growth" | "fractional-cmo" | "founder-profile" | "direct";
 
 interface FormValues {
   name: string;
@@ -858,8 +839,8 @@ export default function Page() {
   const [sourcePlan, setSourcePlan] = useState<SourcePlan>('direct');
 
   // ─── Direct attribution reset ─────────────────────────────────────
-  // Header Contact (`<a href="#contact">`) changes the URL hash;
-  // Pricing CTAs scroll via JS without touching the hash. So:
+  // Header and footer links use #contact.
+  // Pricing and founder CTAs scroll via JS without touching the hash. So:
   //   - initial hash === "#contact"  →  sourcePlan = direct
   //   - hashchange to "#contact"     →  sourcePlan = direct
   // We deliberately do NOT touch `formValues` here — any interest
@@ -879,8 +860,18 @@ export default function Page() {
     // make sure sourcePlan starts as "direct".
     resetIfContact();
 
+    // Clicking the same hash again after a CTA does not fire hashchange.
+    const resetOnContactLink = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest('a[href="#contact"]')) {
+        resetIfContact();
+      }
+    };
     window.addEventListener('hashchange', resetIfContact);
-    return () => window.removeEventListener('hashchange', resetIfContact);
+    document.addEventListener('click', resetOnContactLink);
+    return () => {
+      window.removeEventListener('hashchange', resetIfContact);
+      document.removeEventListener('click', resetOnContactLink);
+    };
   }, []);
 
   const submitting = formStatus === 'submitting';
@@ -964,13 +955,13 @@ export default function Page() {
     setErrorMessage('');
   };
 
-  // ─── Pricing CTA handler ─────────────────────────────────────
+  // ─── Contact CTA handler ─────────────────────────────────────
   // 1. update sourcePlan
   // 2. smooth scroll to #contact.
   //
   // We do NOT show plan name, price, or any "selected" confirmation —
   // this is a low-pressure consultation form, not a checkout.
-  const handlePricingClick = useCallback(
+  const handleContactClick = useCallback(
     (plan: SourcePlan) => {
       setSourcePlan(plan);
       // Defer scroll to next frame so React can flush state.
@@ -1285,7 +1276,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* ==================== 6. ABOUT 宣言与创始人区 ==================== */}
+      {/* ==================== 6. ABOUT 宣言与团队介绍 ==================== */}
       <section id="about" data-section-theme="dark" className="bg-[#0A0A0A] text-white px-6 md:px-8 py-32 border-t border-white/20">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-12 mb-32 max-w-7xl mx-auto">
           <div className="lg:w-[60%]">
@@ -1302,20 +1293,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-12">
-            <h3 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">{t.about.teamTitle}</h3>
-          </div>
-          <div className="grid grid-cols-1 gap-8">
-            <div className="border border-white/20 p-8 md:p-10 hover:bg-[#1A1A1A] transition-colors flex flex-col">
-              <div className="text-[#E5FF00] font-black tracking-tighter text-3xl md:text-4xl mb-2">{t.about.member1.name}</div>
-              <div className="text-sm font-bold tracking-widest text-white/50 mb-6 uppercase">{t.about.member1.role}</div>
-              <div className="space-y-4 max-w-5xl text-base md:text-lg text-gray-400 font-medium leading-relaxed">
-                {t.about.member1.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </div>
-            </div>
-          </div>
-        </div>
+        <TeamSection lang={lang} onContact={() => handleContactClick('founder-profile')} />
       </section>
 
       {/* ==================== 7. Growth Journey ==================== */}
@@ -1381,7 +1359,7 @@ export default function Page() {
                 <button
                   type="button"
                   data-pricing-source={offer.source}
-                  onClick={() => handlePricingClick(offer.source)}
+                  onClick={() => handleContactClick(offer.source)}
                   className="mt-auto w-full bg-[#E5FF00] text-black hover:bg-white transition-colors rounded-full px-4 py-4 text-sm font-black text-center"
                 >
                   {offer.btn}
@@ -1398,7 +1376,7 @@ export default function Page() {
             </div>
             <div className="shrink-0 lg:w-56">
               <p className="text-3xl font-black mb-4">{t.pricing.lead.price}</p>
-              <button type="button" data-pricing-source="fractional-cmo" onClick={() => handlePricingClick('fractional-cmo')} className="w-full bg-[#E5FF00] text-black hover:bg-white transition-colors rounded-full px-5 py-4 text-sm font-black">
+              <button type="button" data-pricing-source="fractional-cmo" onClick={() => handleContactClick('fractional-cmo')} className="w-full bg-[#E5FF00] text-black hover:bg-white transition-colors rounded-full px-5 py-4 text-sm font-black">
                 {t.pricing.lead.btn}
               </button>
             </div>
@@ -1736,6 +1714,7 @@ export default function Page() {
               { label: t.nav.goradar, href: "#goradar" },
               { label: t.nav.services, href: "#services" },
               { label: t.nav.cases, href: "#cases" },
+              { label: t.nav.team, href: "#team" },
               { label: t.nav.pricing, href: "#pricing" },
               { label: t.nav.faq, href: "#faq" },
               { label: t.nav.contact, href: "#contact" },
