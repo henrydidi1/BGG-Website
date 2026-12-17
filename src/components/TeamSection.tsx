@@ -5,7 +5,7 @@ import roberta from "../../public/team/roberta-griga.webp";
 const team = {
   zh: {
     label: "我们的团队",
-    headline: "创始人亲自参与，AI 提升效率",
+    headline: "创始人亲自参与，\nAI 提升效率",
     introduction: [
       "BrandGo.Global 由拥有企业经营与国际营销经验的专业人士组成。从市场研究、品牌策略到内容制作与广告投放，核心成员直接参与客户项目的策划与执行。",
       "我们将跨国商业经验、创意能力与人工智能技术相结合，以精简、灵活的团队，为企业提供高效的海外市场营销服务。",
@@ -62,7 +62,7 @@ const team = {
   },
   en: {
     label: "Our Team",
-    headline: "Founder-led. AI-enabled. Hands-on.",
+    headline: "Founder-led.\nAI-enabled.\nHands-on.",
     introduction: [
       "BrandGo.Global brings together experienced entrepreneurs and marketing professionals who work directly with clients, from strategy to execution.",
       "We combine international business experience, creative expertise and AI to deliver market research, brand development, content production and digital marketing across borders with a lean team.",
@@ -132,7 +132,7 @@ export default function TeamSection({ lang, onContact }: TeamSectionProps) {
       <header className="grid lg:grid-cols-2 gap-6 lg:gap-12 xl:gap-16 mb-10 md:mb-14">
         <div>
           <h3 id="team-heading" className="mb-5 text-sm font-black tracking-widest uppercase text-[#E5FF00]">{t.label}</h3>
-          <p className="text-4xl md:text-5xl xl:text-6xl font-black leading-[1.12] tracking-tight text-balance">
+          <p className="whitespace-pre-line text-[clamp(1.875rem,8.5vw,2.25rem)] sm:text-5xl xl:text-[3.25rem] font-black leading-[1.12] tracking-tight">
             {t.headline}
           </p>
         </div>
@@ -154,7 +154,7 @@ export default function TeamSection({ lang, onContact }: TeamSectionProps) {
               <div>
                 <h4 className="text-[#E5FF00] font-black tracking-tight text-2xl sm:text-3xl xl:text-4xl mb-3">{member.name}</h4>
                 <p className="font-bold leading-snug text-pretty text-sm sm:text-base xl:text-lg">{member.role}</p>
-                <p className="mt-1 text-gray-300 leading-snug text-pretty text-sm sm:text-base xl:text-lg">{member.specialty}</p>
+                <p className="mt-1 text-gray-300 leading-snug text-balance hyphens-none text-sm sm:text-base xl:text-lg">{member.specialty}</p>
               </div>
             </div>
             <div className="space-y-4 leading-[1.75] text-gray-300 text-pretty">

@@ -186,7 +186,16 @@ export default function Header({ lang, setLang, t }: HeaderProps) {
   );
 
   const toggleLang = useCallback(() => {
+    // A longer translation above the current section can move its heading off screen.
+    const anchor = document.getElementById(window.location.hash.slice(1));
+    const top = anchor?.getBoundingClientRect().top;
+    setMobileOpen(false);
     setLang(lang === "en" ? "zh" : "en");
+    if (anchor && top !== undefined && top >= 0 && top <= HEADER_HEIGHT_PX + 48) {
+      window.requestAnimationFrame(() => {
+        anchor.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    }
   }, [lang, setLang]);
 
   // ─── Theme tokens ────────────────────────────────────────────────────────────
