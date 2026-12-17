@@ -8,6 +8,11 @@ import TeamSection from '@/components/TeamSection';
 // ==========================================
 // 1. 中英双语内容字典 (卡片内拉长对比版)
 // ==========================================
+// Let the browser wrap headlines between complete phrases at each breakpoint.
+function phrases(...parts: string[]) {
+  return parts.map((part) => <span key={part} className="inline-block">{part}</span>);
+}
+
 const dict = {
   en: {
     nav: { goradar: "GoRadar AI™", services: "Services", cases: "Use Cases", team: "Team", pricing: "Pricing", faq: "FAQ", contact: "Contact", signin: "Sign In", langSwitch: "中" },
@@ -199,7 +204,7 @@ const dict = {
     },
     pricing: {
       kicker: "GROWTH JOURNEY",
-      title: "From Opportunity\nto Market Entry & Growth",
+      title: <>From Opportunity<br /><span className="inline-block">to Market Entry</span>{" "}<span className="inline-block">&amp; Growth</span></>,
       subtitle: "Start with the stage your business needs now.",
       journeyNote: "Explore and Monitor can inform the next move. Enter or Grow based on where your business stands; these are not required steps.",
       or: "OR",
@@ -299,7 +304,7 @@ const dict = {
       lead: {
         stage: "LEAD",
         eyebrow: "NEED BROADER MARKET LEADERSHIP?",
-        name: "Fractional CMO / Multi-Market Growth",
+        name: <><span className="inline-block">Fractional CMO /</span>{" "}<span className="inline-block">Multi-Market Growth</span></>,
         price: "Custom",
         desc: "Senior-level strategy, multi-market coordination, growth planning and ongoing commercial leadership for more complex international expansion.",
         btn: "Talk to Us"
@@ -364,7 +369,7 @@ const dict = {
     },
     contact: {
       status: "● RADAR SYSTEM: READY",
-      title: "Let's talk about your growth.",
+      title: "Let's talk\nabout your\ngrowth.",
       subtitle: "Leave your email and we'll get in touch.\nIf you'd like, you can tell us a little more.",
       form: {
         name: "NAME",
@@ -404,7 +409,7 @@ const dict = {
     marquee: ["GoRadar AI™ Intelligence", "MARKET ENTRY", "MARKET GROWTH", "BUYER & CHANNEL DEVELOPMENT", "CONTENT & LOCALIZATION", "PAID MEDIA"],
     problems: {
       kicker: "THE CHALLENGE",
-      title: "你可能已经有产品和市场基础。\n缺的是更清晰的海外增长路径。",
+      title: <>{phrases("你可能已经有", "产品和市场基础。")}<br />{phrases("缺的是更清晰的", "海外增长路径。")}</>,
       items: [
         "有成熟产品，却不知道哪个海外市场值得先投入。",
         "展会、平台和业务开发一直在做，但新客户仍然不稳定。",
@@ -505,7 +510,7 @@ const dict = {
     },
     protocol: {
       kicker: "THE FIRST 90 DAYS",
-      title: "前 90 天，\n从判断机会到验证市场",
+      title: <>前 90 天，<br />{phrases("从判断机会", "到验证市场")}</>,
       desc: "前 90 天的目标是建立并验证第一条市场路径。具体工作与节奏按企业起点、业务模式和合作范围确认，不承诺 90 天获得订单。",
       p1: {
         tag: "01 / 看清机会",
@@ -534,42 +539,42 @@ const dict = {
       list: [
         {
           tag: "MARKET ENTRY",
-          title: "不知道先做哪个海外市场",
+          title: phrases("不知道先做", "哪个海外市场"),
           desc: "新市场看起来有机会，却不知道先把资源投向哪里。BrandGo.Global 用 GoRadar AI™ 对比需求、竞争、买家与渠道，帮助确定优先验证的方向。"
         },
         {
           tag: "EXPORT GROWTH",
-          title: "有成熟产品或供应链，但海外客户增长有限",
+          title: phrases("有成熟产品", "或供应链，", "但海外客户增长有限"),
           desc: "产品和交付已较成熟，海外客户增长却有限。BrandGo.Global 梳理市场匹配、买家类型与进入路径，找出值得测试的机会。"
         },
         {
           tag: "CUSTOMER PIPELINE",
-          title: "展会、平台和业务开发都在做，但客户仍不稳定",
+          title: phrases("展会、平台", "和业务开发都在做，", "但客户仍不稳定"),
           desc: "业务开发没有停，新客户却时多时少。BrandGo.Global 结合买家研究、渠道测试与跟进路径，帮助建立更清晰的客户开发流程。"
         },
         {
           tag: "BUYER DISCOVERY",
-          title: "想找到真正的海外买家、经销商或决策者",
+          title: phrases("想找到真正的", "海外买家、", "经销商或决策者"),
           desc: "目标客户存在，却难以识别合适的企业和联系人。BrandGo.Global 研究买家、经销商与决策者机会，帮助确定开发优先级。"
         },
         {
           tag: "MARKET DIVERSIFICATION",
-          title: "已经出口，但太依赖少数市场或老客户",
+          title: phrases("已经出口，", "但太依赖", "少数市场或老客户"),
           desc: "现有订单过于依赖少数市场或客户。BrandGo.Global 对比相邻市场、买家群体与渠道机会，支持有节奏地拓展。"
         },
         {
           tag: "WEBSITE & TRUST",
-          title: "网站和品牌表达还无法建立海外客户信任",
+          title: phrases("网站和品牌表达", "还无法建立", "海外客户信任"),
           desc: "潜在客户看到了产品，却缺少价格之外的选择理由。BrandGo.Global 检查定位、网站内容和本地化表达，支持建立更清晰的可信度。"
         },
         {
           tag: "DIRECT RELATIONSHIPS",
-          title: "想从贸易、代理或平台模式建立更直接的客户关系",
+          title: phrases("想从贸易、代理", "或平台模式", "建立更直接的", "客户关系"),
           desc: "现有渠道能带来销售，却难以直接了解最终客户。BrandGo.Global 按业务模式梳理定位、自有渠道和买家开发路径。"
         },
         {
           tag: "DTC ACQUISITION",
-          title: "DTC 或消费品牌的海外获客成本持续上升",
+          title: phrases("DTC 或消费品牌的", "海外获客成本", "持续上升"),
           desc: "广告越来越贵，下一步该改哪里却不清楚。BrandGo.Global 测试受众、素材、落地页、搜索与内容，寻找更合适的获客路径。"
         }
       ]
@@ -591,7 +596,7 @@ const dict = {
       offers: [
         {
           stage: "EXPLORE",
-          name: "海外市场隐藏机会诊断",
+          name: phrases("海外市场", "隐藏机会诊断"),
           price: "US$29",
           period: "单次诊断",
           mode: "一次性市场情报快照",
@@ -682,7 +687,7 @@ const dict = {
       lead: {
         stage: "LEAD",
         eyebrow: "NEED BROADER MARKET LEADERSHIP?",
-        name: "Fractional CMO / Multi-Market Growth",
+        name: <><span className="inline-block">Fractional CMO /</span>{" "}<span className="inline-block">Multi-Market Growth</span></>,
         price: "Custom",
         desc: "适合需要高层市场战略、多市场统筹、增长规划与持续商业决策支持的复杂海外业务。",
         btn: "聊聊更复杂的海外增长"
@@ -747,7 +752,7 @@ const dict = {
     },
     contact: {
       status: "● 雷达系统：准备就绪",
-      title: "聊聊您的增长目标。",
+      title: "聊聊您的\n增长目标。",
       subtitle: "留下邮箱，我们会联系您。\n如果愿意，也可以告诉我们更多。",
       form: {
         name: "姓名",
@@ -1011,7 +1016,7 @@ export default function Page() {
         <div className="flex-1 flex flex-col xl:flex-row items-start xl:items-end justify-between gap-8 mt-24 md:mt-32 pt-10">
           <div className="min-w-0 w-full xl:w-[70%] pb-4 md:pb-8">
             <p className="text-xs md:text-sm font-bold tracking-widest mb-6">{t.hero.eyebrow}</p>
-            <h1 className={`text-[clamp(2.75rem,13vw,3.75rem)] ${lang === "en" ? "md:text-[clamp(4rem,9.4vw,6rem)] xl:text-[clamp(5rem,6vw,7rem)]" : "md:text-8xl lg:text-9xl"} font-black uppercase tracking-tighter leading-[0.95] whitespace-pre-line`}>
+            <h1 className={`${lang === "en" ? "text-[clamp(1.625rem,8.5vw,4rem)] md:text-[clamp(4rem,9.4vw,6rem)] xl:text-[clamp(4rem,5.8vw,7rem)]" : "text-[clamp(2.75rem,13vw,3.75rem)] md:text-8xl lg:text-9xl"} font-black uppercase tracking-tighter leading-[0.95] whitespace-pre-line`}>
               {t.hero.title}
             </h1>
           </div>
@@ -1054,7 +1059,7 @@ export default function Page() {
       <section data-section-theme="dark" className="bg-[#0A0A0A] text-white px-6 md:px-8 py-24 border-b border-white/20">
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-bold tracking-widest text-[#E5FF00] mb-6" lang="en">{t.problems.kicker}</p>
-          <h2 className="max-w-5xl text-4xl md:text-6xl font-black tracking-tighter leading-[1.1] whitespace-pre-line text-balance mb-14">
+          <h2 className="max-w-5xl text-[clamp(1.875rem,8.8vw,3.75rem)] font-black tracking-tighter leading-[1.1] whitespace-pre-line text-balance mb-14">
             {t.problems.title}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
@@ -1184,7 +1189,7 @@ export default function Page() {
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-bold tracking-widest text-[#E5FF00] mb-6" lang="en">{t.capabilities.kicker}</p>
           <div className="flex flex-col lg:flex-row justify-between gap-8 mb-14">
-            <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[1.1] whitespace-pre-line text-balance">{t.capabilities.title}</h2>
+            <h2 className="text-[clamp(2rem,10.6vw,4.5rem)] lg:text-[clamp(3.25rem,5.3vw,4.5rem)] font-black tracking-tighter leading-[1.1] whitespace-pre-line text-balance">{t.capabilities.title}</h2>
             <p className="max-w-md text-lg md:text-xl text-gray-400 font-medium leading-relaxed">{t.capabilities.desc}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1203,7 +1208,7 @@ export default function Page() {
       <section data-section-theme="dark" className="bg-[#0A0A0A] text-white px-6 md:px-8 py-24 border-t border-white/20">
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-bold tracking-widest text-[#E5FF00] mb-6" lang="en">{t.audiences.kicker}</p>
-          <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[1.1] whitespace-pre-line text-balance mb-6">{t.audiences.title}</h2>
+          <h2 className="text-[clamp(2rem,11.4vw,4.5rem)] font-black tracking-tighter leading-[1.1] whitespace-pre-line text-balance mb-6">{t.audiences.title}</h2>
           <p className="text-lg md:text-xl text-gray-400 font-medium max-w-3xl mb-14">{t.audiences.desc}</p>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {t.audiences.items.map((item, idx) => (
@@ -1221,7 +1226,7 @@ export default function Page() {
       <section id="protocol" data-section-theme="dark" className="bg-[#0A0A0A] text-white px-6 md:px-8 py-32 border-t border-white/20">
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-bold tracking-widest text-[#E5FF00] mb-6" lang="en">{t.protocol.kicker}</p>
-          <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[1.1] whitespace-pre-line text-balance mb-8">
+          <h2 className="text-[clamp(2.125rem,10.5vw,4.5rem)] font-black uppercase tracking-tighter leading-[1.1] whitespace-pre-line text-balance mb-8">
             {t.protocol.title}
           </h2>
 
@@ -1250,7 +1255,7 @@ export default function Page() {
       {/* ==================== 5. USE CASES 应用场景区 ==================== */}
       <section id="cases" data-section-theme="yellow" className="bg-[#E5FF00] text-black px-6 md:px-8 py-32 border-t border-black/20">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-8">
-          <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[1.1] whitespace-pre-line text-balance">
+          <h2 className="text-[clamp(2.25rem,12vw,4.5rem)] font-black uppercase tracking-tighter leading-[1.1] whitespace-pre-line text-balance">
             {t.cases.title}
           </h2>
           <p className="text-lg md:text-xl font-bold max-w-md">
@@ -1280,7 +1285,7 @@ export default function Page() {
       <section id="about" data-section-theme="dark" className="bg-[#0A0A0A] text-white px-6 md:px-8 py-32 border-t border-white/20">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-12 mb-32 max-w-7xl mx-auto">
           <div className="lg:w-[60%]">
-            <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[1.1] whitespace-pre-line text-balance mb-8">{t.about.title}</h2>
+            <h2 className="text-[clamp(2rem,11.5vw,4.5rem)] lg:text-[clamp(3.25rem,5.3vw,4.5rem)] font-black tracking-tighter leading-[1.1] whitespace-pre-line text-balance mb-8">{t.about.title}</h2>
             <p className="text-lg md:text-xl text-gray-400 font-medium leading-relaxed whitespace-pre-line max-w-3xl">
               {t.about.manifesto}
             </p>
@@ -1301,7 +1306,7 @@ export default function Page() {
         <div className="max-w-7xl mx-auto">
           <div className="max-w-4xl mb-12 md:mb-16">
             <p className="text-xs font-bold tracking-widest text-[#E5FF00] mb-6" lang="en">{t.pricing.kicker}</p>
-            <h2 className="text-4xl md:text-6xl xl:text-7xl font-black tracking-tighter leading-[1.08] whitespace-pre-line text-balance mb-6">
+            <h2 className="text-[clamp(1.625rem,8.5vw,4.5rem)] font-black tracking-tighter leading-[1.08] whitespace-pre-line text-balance mb-6">
               {t.pricing.title}
             </h2>
             <p className="text-lg md:text-2xl font-bold mb-3">{t.pricing.subtitle}</p>
@@ -1371,7 +1376,7 @@ export default function Page() {
           <div className="mt-8 border-2 border-[#E5FF00] p-6 md:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-3xl">
               <p className="text-xs font-black tracking-widest text-[#E5FF00] mb-3" lang="en">{t.pricing.lead.stage} / {t.pricing.lead.eyebrow}</p>
-              <h3 className="text-2xl md:text-4xl font-black tracking-tight text-balance mb-3">{t.pricing.lead.name}</h3>
+              <h3 className="text-[clamp(1.25rem,6.2vw,2.25rem)] font-black tracking-tight text-balance mb-3">{t.pricing.lead.name}</h3>
               <p className="text-base text-gray-300 leading-relaxed">{t.pricing.lead.desc}</p>
             </div>
             <div className="shrink-0 lg:w-56">
@@ -1424,7 +1429,7 @@ export default function Page() {
             <div className="inline-block border-2 border-black px-4 py-2 font-black uppercase tracking-widest text-xs md:text-sm mb-12 animate-pulse">
               {t.contact.status}
             </div>
-            <h2 className="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-[0.9] mb-8 whitespace-pre-line">
+            <h2 className="text-[clamp(2.375rem,12.8vw,6rem)] lg:text-[clamp(3.5rem,5.8vw,5rem)] font-black uppercase tracking-tighter leading-[1.05] mb-8 whitespace-pre-line">
               {t.contact.title}
             </h2>
             <p className="text-xl md:text-2xl font-bold leading-relaxed max-w-lg whitespace-pre-line">

@@ -15,9 +15,10 @@ const team = {
     members: [
       {
         name: "杨雨昇",
+        englishName: "Yusheng",
         portrait: yusheng,
         role: "创始人",
-        specialty: "跨境品牌营销与 GTM 增长专家",
+        specialty: <><span>跨境品牌营销</span><span>与 GTM 增长专家</span></>,
         bio: [
           "杨雨昇是一位拥有 12 年品牌经营与市场营销经验的创业者及跨境营销战略专家，业务经历涵盖消费品、制造业、国际贸易与数字营销。",
           "他曾在英国学习与生活 7 年，先后获得兰卡斯特大学会计与金融学学士学位及华威大学项目管理硕士学位，足迹遍及全球 40 多个国家。",
@@ -74,7 +75,7 @@ const team = {
         name: "Yusheng Yang",
         portrait: yusheng,
         role: "Founder",
-        specialty: "Cross-Border Branding & Go-to-Market Strategist",
+        specialty: <><span>Cross-Border Branding &amp;</span>{" "}<span>Go-to-Market Strategist</span></>,
         bio: [
           "Yusheng is an entrepreneur and cross-border marketing strategist with 12 years of experience in brand development, business operations and growth across consumer goods, manufacturing, international trade and digital marketing.",
           "He spent seven years in the UK, earning a BSc in Accounting and Finance from Lancaster University and an MSc in Programme and Project Management from the University of Warwick. He has travelled to over 40 countries.",
@@ -96,8 +97,8 @@ const team = {
       {
         name: "Roberta Grīga",
         portrait: roberta,
-        role: "Digital Marketing & Advertising Expert",
-        specialty: "International Growth Consultant",
+        role: <><span>Digital Marketing &amp;</span>{" "}<span>Advertising Expert</span></>,
+        specialty: <>International <span>Growth Consultant</span></>,
         bio: [
           "Roberta is a Latvian digital marketing and advertising expert and Google Certified Trainer with 10 years of industry experience, specialising in international market expansion, digital strategy and performance marketing across European and North American markets.",
           "With a deep understanding of Western consumer behaviour and digital media consumption, she helps businesses adapt their marketing strategies, brand communications and customer acquisition approaches to local market conditions.",
@@ -124,11 +125,19 @@ interface TeamSectionProps {
   onContact: () => void;
 }
 
+// Keep names and quantities together without forcing whole paragraphs onto fixed lines.
+function teamCopy(text: string) {
+  const phrases = /(Google Certified Trainer|Google 认证培训师|BrandGo\.Global|GoRadar AI™|GTM 增长专家|Go-to-market \(GTM\)|RMB 15 million|[\d,]+ (?:万元|年内?|多个国家|years|countries)|Lancaster University|University of Warwick|兰卡斯特大学|华威大学|拉脱维亚|市场研究|广告投放|品牌策略|品牌传播|技术优势|内容制作|业务增长|生产工厂|自建工厂|执行效率|策划与执行|数字营销|市场营销|海外市场|创意策划|品牌定位|供应链|人工智能|营销自动化)/g;
+  return text.split(phrases).map((part, index) =>
+    index % 2 ? <span key={index} className="whitespace-nowrap">{part}</span> : part
+  );
+}
+
 export default function TeamSection({ lang, onContact }: TeamSectionProps) {
   const t = team[lang];
 
   return (
-    <section id="team" aria-labelledby="team-heading" className="max-w-7xl mx-auto scroll-mt-24">
+    <section id="team" aria-labelledby="team-heading" className="max-w-7xl mx-auto scroll-mt-24 [line-break:strict] hyphens-none">
       <header className="grid lg:grid-cols-2 gap-6 lg:gap-12 xl:gap-16 mb-10 md:mb-14">
         <div>
           <h3 id="team-heading" className="mb-5 text-sm font-black tracking-widest uppercase text-[#E5FF00]">{t.label}</h3>
@@ -137,36 +146,39 @@ export default function TeamSection({ lang, onContact }: TeamSectionProps) {
           </p>
         </div>
         <div className="space-y-3 text-base md:text-lg leading-relaxed text-gray-300 max-w-2xl">
-          {t.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {t.introduction.map((paragraph) => <p key={paragraph} className="text-pretty">{teamCopy(paragraph)}</p>)}
         </div>
       </header>
 
       <div className="grid lg:grid-cols-2 gap-x-12 xl:gap-x-16 gap-y-14 lg:gap-y-6">
         {t.members.map((member) => (
-          <article key={member.name} className="grid gap-y-6 lg:row-span-4 lg:grid-rows-subgrid border-t border-white/25 pt-6 md:pt-8">
-            <div className="grid grid-cols-[36%_1fr] sm:grid-cols-[40%_1fr] items-center gap-5 md:gap-7">
+          <article key={member.name} className="grid min-w-0 gap-y-6 lg:row-span-4 lg:grid-rows-subgrid border-t border-white/25 pt-6 md:pt-8">
+            <div className="grid grid-cols-[33%_1fr] min-[375px]:grid-cols-[36%_1fr] sm:grid-cols-[40%_1fr] items-center gap-3 min-[375px]:gap-5 md:gap-7">
               <Image
                 src={member.portrait}
                 alt={member.name}
                 sizes="(min-width: 1344px) 244px, (min-width: 1024px) 18vw, (min-width: 640px) 37vw, 32vw"
                 className="w-full aspect-[4/5] object-cover object-top"
               />
-              <div>
-                <h4 className="text-[#E5FF00] font-black tracking-tight text-2xl sm:text-3xl xl:text-4xl mb-3">{member.name}</h4>
-                <p className="font-bold leading-snug text-pretty text-sm sm:text-base xl:text-lg">{member.role}</p>
-                <p className="mt-1 text-gray-300 leading-snug text-balance hyphens-none text-sm sm:text-base xl:text-lg">{member.specialty}</p>
+              <div className="min-w-0 text-[clamp(0.8125rem,4vw,0.875rem)] sm:text-base xl:text-lg leading-snug [&_p_span]:inline-block">
+                <h4 className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[#E5FF00] font-black tracking-tight text-[clamp(1.25rem,6.3vw,1.5rem)] sm:text-3xl xl:text-4xl mb-3">
+                  <span className="whitespace-nowrap">{member.name}</span>
+                  {"englishName" in member && <span lang="en" className="text-[0.72em] font-bold tracking-normal">{member.englishName}</span>}
+                </h4>
+                <p className="font-bold text-balance">{member.role}</p>
+                <p className="mt-1 text-gray-300 text-balance">{member.specialty}</p>
               </div>
             </div>
             <div className="space-y-4 leading-[1.75] text-gray-300 text-pretty">
-              {member.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {member.bio.map((paragraph) => <p key={paragraph}>{teamCopy(paragraph)}</p>)}
             </div>
             <div className="border-t border-white/15 pt-5">
               <h5 className="text-lg font-bold mb-3">{t.expertise}</h5>
-              <ul className="list-disc pl-5 marker:text-[#E5FF00] space-y-1.5 text-pretty text-gray-300">
-                {member.skills.map((item) => <li key={item}>{item}</li>)}
+              <ul className="list-disc pl-5 marker:text-[#E5FF00] space-y-1.5 text-balance text-gray-300">
+                {member.skills.map((item) => <li key={item}>{teamCopy(item)}</li>)}
               </ul>
             </div>
-            <p className="leading-relaxed text-gray-300 border-l-2 border-[#E5FF00] pl-4 self-start [&_strong]:text-white">{member.closing}</p>
+            <p className="leading-relaxed text-pretty text-gray-300 border-l-2 border-[#E5FF00] pl-4 self-start [&_strong]:text-white [&_strong]:whitespace-nowrap">{member.closing}</p>
           </article>
         ))}
       </div>

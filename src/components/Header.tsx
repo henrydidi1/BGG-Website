@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useId, useState } from "react";
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 
 export type HeaderLang = "en" | "zh";
@@ -64,11 +64,21 @@ export default function Header({ lang, setLang, t }: HeaderProps) {
 
   const headerId = useId();
   const menuId = `${headerId}-mobile-menu`;
+  const languageAnchor = useRef<HTMLElement | null>(null);
 
   // Keep <html lang> in sync with current language.
   useEffect(() => {
     if (typeof document === "undefined") return;
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    const anchor = languageAnchor.current;
+    languageAnchor.current = null;
+    if (!anchor) return;
+
+    // Let the translated page reflow before restoring the visible section.
+    const frame = window.requestAnimationFrame(() => {
+      anchor.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [lang]);
 
   // ─── SECTION-AWARE THEME DETECTION ─────────────────────────────────────────
@@ -186,16 +196,14 @@ export default function Header({ lang, setLang, t }: HeaderProps) {
   );
 
   const toggleLang = useCallback(() => {
-    // A longer translation above the current section can move its heading off screen.
+    // Ignore stale hashes when the visitor has scrolled past the destination.
     const anchor = document.getElementById(window.location.hash.slice(1));
-    const top = anchor?.getBoundingClientRect().top;
+    if (anchor) {
+      const { top } = anchor.getBoundingClientRect();
+      languageAnchor.current = top >= 0 && top < window.innerHeight ? anchor : null;
+    }
     setMobileOpen(false);
     setLang(lang === "en" ? "zh" : "en");
-    if (anchor && top !== undefined && top >= 0 && top <= HEADER_HEIGHT_PX + 48) {
-      window.requestAnimationFrame(() => {
-        anchor.scrollIntoView({ block: "start", behavior: "instant" });
-      });
-    }
   }, [lang, setLang]);
 
   // ─── Theme tokens ────────────────────────────────────────────────────────────
